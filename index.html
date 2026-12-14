@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b2d">
+  <title>MY DREAM HOUSE — Uy loyihalash studiyasi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">⌂</span><span>MY DREAM <b>HOUSE</b><small>DESIGN STUDIO</small></span></a>
+    <nav><a href="#planner">Loyiha muharriri</a><a href="#features">Imkoniyatlar</a><a href="#guide">Qo‘llanma</a></nav>
+    <div class="top-actions"><span class="status"><i></i> Saqlash yoqilgan</span><button class="btn btn-light" id="newProject">＋ Yangi loyiha</button></div>
+    <button class="menu-btn" id="menuBtn" aria-label="Menyu">☰</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> O‘ZINGIZNING ORZUINGIZDAGI UYNI YARATING</div>
+        <h1>Uyingizni <em>o‘zingiz</em><br>loyihalang.</h1>
+        <p>G‘oyangizni chizmaga aylantiring. Xonalarni joylashtiring, o‘lchamlarini sozlang va o‘z rejangizni yarating — barchasi bitta qulay muharrirda.</p>
+        <a class="btn btn-primary" href="#planner">Loyihalashni boshlash <span>↗</span></a>
+        <div class="hero-stats"><div><b>2D</b><small>Reja chizmasi</small></div><div><b>100%</b><small>O‘zingiz sozlaysiz</small></div><div><b>PNG</b><small>Rasm qilib saqlash</small></div></div>
+      </div>
+      <div class="hero-art">
+        <div class="art-glow"></div>
+        <div class="house-card">
+          <div class="house-top"><span>LOYIHA № 001</span><span class="live-dot">● LIVE PREVIEW</span></div>
+          <div class="mini-plan">
+            <div class="mini-room living">MEHMONXONA</div><div class="mini-room kitchen">OSHXONA</div>
+            <div class="mini-room bed">YOTOQXONA</div><div class="mini-room bath">HAMMOM</div>
+            <div class="mini-room hall">YO‘LAK</div>
+          </div>
+          <div class="house-bottom"><span>MODERN RESIDENCE</span><b>128 m²</b></div>
+        </div>
+        <div class="floating-note"><span>✦</span><div><b>Ijod sizning qo‘lingizda</b><small>Har bir detalni o‘zgartiring</small></div></div>
+      </div>
+    </section>
+
+    <section class="planner-section" id="planner">
+      <div class="section-heading"><div><div class="eyebrow">INTERAKTIV MUHARRIR</div><h2>Uy rejasini chizing</h2><p>Xona qo‘shing, joyini va o‘lchamini o‘zgartiring.</p></div><div class="project-name"><span>LOYIHA NOMI</span><input id="projectName" value="Mening orzuimdagi uy" maxlength="40"></div></div>
+      <div class="workspace">
+        <aside class="sidebar">
+          <div class="side-title"><span>01 / XONALAR</span><b>＋</b></div>
+          <p class="side-hint">Kerakli xonani tanlab rejangizga qo‘shing.</p>
+          <div class="room-buttons">
+            <button class="room-add" data-room="living"><span class="room-icon peach">▦</span><span><b>Mehmonxona</b><small>Umumiy xona</small></span><i>＋</i></button>
+            <button class="room-add" data-room="bedroom"><span class="room-icon lilac">▤</span><span><b>Yotoqxona</b><small>Dam olish xonasi</small></span><i>＋</i></button>
+            <button class="room-add" data-room="kitchen"><span class="room-icon mint">▧</span><span><b>Oshxona</b><small>Ovqat tayyorlash</small></span><i>＋</i></button>
+            <button class="room-add" data-room="bath"><span class="room-icon blue">▥</span><span><b>Hammom</b><small>Sanuzel</small></span><i>＋</i></button>
+            <button class="room-add" data-room="office"><span class="room-icon yellow">▦</span><span><b>Ish xonasi</b><small>O‘qish va ish</small></span><i>＋</i></button>
+            <button class="room-add" data-room="hall"><span class="room-icon gray">▤</span><span><b>Yo‘lak</b><small>Kirish qismi</small></span><i>＋</i></button>
+          </div>
+          <div class="side-divider"></div>
+          <div class="side-title"><span>02 / SOZLAMALAR</span></div>
+          <div id="emptySelection" class="empty-selection">Chizmadan xonani tanlang — uning sozlamalari shu yerda ko‘rinadi.</div>
+          <div id="roomSettings" class="room-settings hidden">
+            <label>Xona nomi<input id="roomLabel" maxlength="24"></label>
+            <div class="field-row"><label>Kengligi (m)<input id="roomWidth" type="number" min="1" max="20" step=".5"></label><label>Uzunligi (m)<input id="roomHeight" type="number" min="1" max="20" step=".5"></label></div>
+            <label>Xona rangi<input id="roomColor" type="color" value="#dce9e5"></label>
+            <button class="btn btn-danger" id="deleteRoom">O‘chirish</button>
+          </div>
+          <div class="side-divider"></div>
+          <button class="btn btn-outline full" id="resetPlan">↺ Chizmani tiklash</button>
+        </aside>
+
+        <div class="canvas-area">
+          <div class="canvas-toolbar"><div><b>2D FLOOR PLAN</b><span class="canvas-sub"> · Yuqoridan ko‘rinish</span></div><div class="tool-actions"><button id="zoomOut" title="Kichraytirish">−</button><span id="zoomValue">100%</span><button id="zoomIn" title="Kattalashtirish">＋</button><button id="gridToggle" class="tool-active" title="Setka">▦</button></div></div>
+          <div class="drawing-viewport" id="drawingViewport">
+            <div class="drawing-board" id="drawingBoard">
+              <div class="plan-grid" id="planGrid"></div>
+              <div class="plan-items" id="planItems"></div>
+            </div>
+          </div>
+          <div class="canvas-footer"><span><i class="legend-dot"></i> Tanlangan xona ko‘k chegara bilan belgilanadi</span><span id="roomCount">0 ta xona</span></div>
+        </div>
+
+        <aside class="right-panel">
+          <div class="side-title"><span>LOYIHA MA’LUMOTI</span><span class="tiny-icon">⌂</span></div>
+          <div class="area-card"><small>UMUMIY MAYDON</small><div><b id="totalArea">0</b><span>m²</span></div><div class="area-track"><i id="areaBar"></i></div><small id="areaNote">Xonalarni qo‘shishdan boshlang</small></div>
+          <div class="summary-list"><div><span>Xonalar soni</span><b id="summaryRooms">0</b></div><div><span>Taxminiy maydon</span><b id="summaryArea">0 m²</b></div><div><span>Chizma turi</span><b>2D reja</b></div></div>
+          <div class="tip-card"><span>✦ MASLAHAT</span><p>Xonani sichqoncha bilan sudrab, chizmada istalgan joyga ko‘chirishingiz mumkin.</p></div>
+          <button class="btn btn-primary full" id="exportBtn">↓ Chizmani PNG saqlash</button>
+          <button class="btn btn-outline full" id="printBtn">⎙ Chop etish</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="features" id="features"><div class="eyebrow">SIZ UCHUN YARATILGAN</div><h2>G‘oyadan chizmagacha</h2><div class="feature-grid">
+      <article><span>✎</span><h3>Erkin loyihalash</h3><p>Turli xonalarni qo‘shing, nomini, rangini va o‘lchamlarini o‘zingiz belgilang.</p></article>
+      <article><span>⌗</span><h3>Qulay 2D chizma</h3><p>Setkali ish maydonida xonalarni joylashtirib, rejangizni ko‘z oldingizda yarating.</p></article>
+      <article><span>↗</span><h3>Saqlash va ulashish</h3><p>Tayyor chizmangizni PNG rasm sifatida saqlang yoki chop eting.</p></article>
+    </div></section>
+    <section class="guide" id="guide"><div><div class="eyebrow">BOSHLASH JUDA OSON</div><h2>Uch qadamda o‘z uyingiz</h2></div><div class="steps"><div><b>01</b><span><strong>Xonani tanlang</strong><small>Chap paneldan kerakli xona turini qo‘shing.</small></span></div><div><b>02</b><span><strong>O‘lcham va rang bering</strong><small>Xonani belgilang va sozlamalarni o‘zgartiring.</small></span></div><div><b>03</b><span><strong>Natijani saqlang</strong><small>Chizmangizni PNG qilib yuklab oling.</small></span></div></div></section>
+  </main>
+  <footer><a class="brand" href="#"><span class="brand-mark">⌂</span><span>MY DREAM <b>HOUSE</b><small>DESIGN STUDIO</small></span></a><span>Orzudagi uy — o‘zingiz chizgan reja bilan boshlanadi.</span><small>© 2026 MY DREAM HOUSE</small></footer>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
